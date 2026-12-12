@@ -1,0 +1,29 @@
+<div class="shell projects-page">
+    <h1>All projects</h1>
+    <section aria-label="Featured projects">
+        <h2 class="sr-only">Featured projects</h2>
+        <Cards Downloads="Downloads" />
+    </section>
+    <section class="archive" id="archive">
+        <div class="section-head">
+            <h2>Project archive</h2>
+            <a class="arrow-link" href="@(Catalog.GitHub)?tab=repositories">GitHub <Icon Name="external" /></a>
+        </div>
+        <ul>
+            @foreach (var item in Catalog.Archive)
+            {
+                <li>
+                    <a href="@item.Path">
+                        <div><h3>@item.Title</h3><p>@item.Summary</p></div>
+                        <span>@item.Platform</span>
+                        <Icon Name="right" />
+                    </a>
+                </li>
+            }
+        </ul>
+    </section>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Dictionary<string, Download> Downloads { get; set; } = default!;
+}

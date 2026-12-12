@@ -1,0 +1,28 @@
+<div class="cards">
+    @foreach (var item in Catalog.Featured)
+    {
+        var release = Downloads.GetValueOrDefault(item.Slug);
+        <article class="card">
+            <img class="cover" src="/images/@item.Cover" width="1920" height="620" alt="" />
+            <div class="card-body">
+                <div class="card-heading">
+                    <h3><a href="@item.Path">@item.Title</a></h3>
+                    <span class="status @(release is null ? null : "available")">@(release?.Version ?? "In development")</span>
+                </div>
+                <p>@item.Summary</p>
+                <div class="card-foot">
+                    <span><Icon Name="windows" />Windows</span>
+                    @if (release is not null)
+                    {
+                        <a class="quick-download" href="@release.Url"><Icon Name="download" />Download</a>
+                    }
+                    <span class="view">View project <Icon Name="right" /></span>
+                </div>
+            </div>
+        </article>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Dictionary<string, Download> Downloads { get; set; } = default!;
+}

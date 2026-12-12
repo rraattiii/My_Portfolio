@@ -1,0 +1,80 @@
+@{
+    var software = Item.Cover is not null;
+    var released = Release is not null;
+}
+<div class="shell project">
+    <a class="breadcrumb" href="@(software ? "/projects/" : "/projects/#archive")">
+        <Icon Name="left" /> @(software ? "All projects" : "Project archive")
+    </a>
+    <div class="project-overview">
+        <div class="info">
+            @if (software)
+            {
+                <span class="status @(released ? "available" : null)">@(released ? "Available" : "In development")</span>
+            }
+            <h1>@Item.Title</h1>
+            <p class="lead">@Item.Summary</p>
+            <div class="specs">
+                <span><Icon Name="@(software ? "windows" : "code")" /> @Item.Platform</span>
+                <span>@(Release?.Version ?? Item.Version)</span>
+            </div>
+            <div class="actions">
+                @if (Release is { } download)
+                {
+                    <a class="action primary" href="@download.Url"><Icon Name="download" />Download for Windows</a>
+                    <a class="arrow-link" href="@download.Notes">Release notes <Icon Name="external" /></a>
+                }
+                else if (software)
+                {
+                    <button class="action" type="button" disabled><Icon Name="download" />Download for Windows</button>
+                }
+                @if (Item.PublicSource)
+                {
+                    <a class="action" href="@Item.SourceUrl"><img src="/images/github.svg" alt="" />@(software ? "GitHub" : "View source") <Icon Name="external" /></a>
+                }
+            </div>
+            @if (software && !released)
+            {
+                <p class="notice">Downloads will be available here after the first public release.</p>
+            }
+        </div>
+        <Gallery Shots="Item.Shots" />
+    </div>
+    <div class="instructions">
+        <section>
+            <h2>Features</h2>
+            <ul>
+                @foreach (var feature in Item.Features)
+                {
+                    <li>@feature</li>
+                }
+            </ul>
+            @if (Item.Note is not null)
+            {
+                <p class="note">@Item.Note</p>
+            }
+        </section>
+        <section>
+            <h2>@(software ? "Installation" : "Run from source")</h2>
+            @if (!software)
+            {
+                <p>Clone the <a href="@Item.RepositoryUrl">GitHub repository</a> and check out revision <code>@(Item.Revision![..7])</code>.</p>
+            }
+            else if (!released)
+            {
+                <p>Follow these steps once the first version is released.</p>
+            }
+            <ol>
+                @foreach (var step in Item.Steps)
+                {
+                    <li>@step</li>
+                }
+            </ol>
+        </section>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Project Item { get; set; } = default!;
+    [Parameter] public Download? Release { get; set; }
+}

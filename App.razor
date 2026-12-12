@@ -1,10 +1,98 @@
-<Router AppAssembly="@typeof(Program).Assembly">
-    <Found Context="routeData">
-        <RouteView RouteData="@routeData" />
-    </Found>
-    <NotFound>
-        <PageTitle>Not found</PageTitle>
-        <h1>Page not found</h1>
-        <p>The page you requested does not exist.</p>
-    </NotFound>
-</Router>
+@{
+    var title = Page.Path == "/" ? Page.Title : $"{Page.Title} — {Catalog.Name}";
+    var image = Page.Project?.Cover ?? Page.Project?.Shots[0].File;
+}
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@title</title>
+    <meta name="description" content="@Page.Description" />
+    <meta name="theme-color" content="#0b0e12" />
+    <link rel="icon" href="/mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" href="/fonts/inter.woff2" type="font/woff2" crossorigin="anonymous" />
+    <link rel="stylesheet" href="/css/app.css" />
+    @if (Page.Path == "/404.html")
+    {
+        <meta name="robots" content="noindex" />
+    }
+    else
+    {
+        <link rel="canonical" href="https://kotchuashvili.com@(Page.Path)" />
+        <meta property="og:url" content="https://kotchuashvili.com@(Page.Path)" />
+        <meta property="og:title" content="@title" />
+        <meta property="og:description" content="@Page.Description" />
+        @if (image is not null)
+        {
+            <meta property="og:image" content="https://kotchuashvili.com/images/@image" />
+        }
+        <meta property="og:type" content="website" />
+    }
+    @if (Page.Project is not null)
+    {
+        <script src="/gallery.js" defer></script>
+    }
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+        <div class="shell mast-inner">
+            <a href="/" class="brand" aria-label="@Catalog.Name home"><img src="/mark.svg" width="36" height="34" alt="" /></a>
+            <nav aria-label="Main">
+                <a href="/" aria-current="@(Page.Path == "/" ? "page" : null)">Home</a>
+                <a href="/projects/" aria-current="@(Page.Path.StartsWith("/projects/") ? "page" : null)">Projects</a>
+            </nav>
+            <div class="socials">
+                <a class="github" href="@Catalog.GitHub" aria-label="GitHub"><img alt="" src="/images/github.svg" /><span>GitHub</span></a>
+                <a class="support" href="@Catalog.Patreon" aria-label="Support me on Patreon"><img alt="" src="/images/patreon.svg" /><span><span>Support me on </span>Patreon</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        @if (Page.Project is { } project)
+        {
+            <Details Item="project" Release="Downloads.GetValueOrDefault(project.Slug)" />
+        }
+        else
+        {
+            @switch (Page.Path)
+            {
+                case "/":
+                    <Home Downloads="Downloads" />
+                    break;
+                case "/projects/":
+                    <Projects Downloads="Downloads" />
+                    break;
+                default:
+                    <section class="shell missing">
+                        <p class="eyebrow">404</p>
+                        <h1>Page not found</h1>
+                        <a class="action" href="/projects/">Browse projects <Icon Name="right" /></a>
+                    </section>
+                    break;
+            }
+        }
+    </main>
+    <footer>
+        <div class="shell">
+            <div class="ideas">
+                <div>
+                    <h2>Have an idea for a tool?</h2>
+                    <p>Tell me what you’d like me to build and which game it’s for.</p>
+                </div>
+                <a class="action" href="@Catalog.Ideas"><img alt="" src="/images/github.svg" />Share an idea on GitHub <Icon Name="external" /></a>
+            </div>
+            <div class="colophon">
+                <span>© @DateTime.UtcNow.Year @Catalog.CopyrightHolder</span>
+                <a href="@Catalog.Patreon">Support me on Patreon <Icon Name="external" /></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+@code {
+    [Parameter, EditorRequired] public SitePage Page { get; set; } = default!;
+    [Parameter, EditorRequired] public Dictionary<string, Download> Downloads { get; set; } = default!;
+}

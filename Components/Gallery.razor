@@ -1,0 +1,30 @@
+<section class="gallery" aria-label="Screenshots">
+    <a class="preview" href="/images/@Shots[0].File" aria-label="Enlarge screenshot">
+        <img src="/images/@Shots[0].File" alt="@Shots[0].Caption" fetchpriority="high" />
+        <span><Icon Name="expand" /></span>
+    </a>
+    <div class="thumbs">
+        @foreach (var shot in Shots)
+        {
+            <a href="/images/@shot.File" aria-current="@(shot == Shots[0] ? "true" : null)" aria-label="Show @shot.Caption">
+                <img src="/images/@shot.File" alt="@shot.Caption" />
+            </a>
+        }
+    </div>
+    <p aria-live="polite" class="caption">@Shots[0].Caption</p>
+</section>
+<dialog aria-label="Screenshot viewer">
+    <div class="viewer">
+        <button type="button" class="close" aria-label="Close" autofocus><Icon Name="close" /></button>
+        <img alt="" />
+        <div>
+            <button type="button" class="previous" aria-label="Previous screenshot"><Icon Name="left" /></button>
+            <span aria-live="polite"></span>
+            <button type="button" class="next" aria-label="Next screenshot"><Icon Name="right" /></button>
+        </div>
+    </div>
+</dialog>
+
+@code {
+    [Parameter, EditorRequired] public Shot[] Shots { get; set; } = default!;
+}
