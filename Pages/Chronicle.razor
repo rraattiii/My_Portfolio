@@ -157,7 +157,7 @@
             <p class="label">Release notes</p>
             <h2>What’s new in @(ChronicleBeta.Version)</h2>
             <ul>@foreach (var change in Changes) { <li>@change</li> }</ul>
-            <a class="text-link" href="@Item.RepositoryUrl">Project on GitHub <Icon Name="external" /></a>
+            <a class="text-link" href="@Item.RepositoryUrl" target="_blank" rel="noopener noreferrer">Project on GitHub <Icon Name="external" /></a>
         </div>
     </section>
     <section class="shell questions" id="faq">
@@ -179,7 +179,7 @@
         <div>
             <h2>Found a problem?</h2>
             <p>Describe what happened in a public GitHub issue, or email me at <a href="@Catalog.GmailComposeUrl" target="_blank" rel="noopener noreferrer">@Catalog.IdeasEmail</a>. Leave out saves, local paths, private screenshots and personal information.</p>
-            <a class="text-link" href="@Issues">Report a problem on GitHub <Icon Name="external" /></a>
+            <a class="text-link" href="@Issues" target="_blank" rel="noopener noreferrer">Report a problem on GitHub <Icon Name="external" /></a>
             <details>
                 <summary>Bug report template</summary>
                 <pre id="report">@Template</pre>

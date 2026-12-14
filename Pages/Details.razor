@@ -22,7 +22,7 @@
                 @if (Release is { } download)
                 {
                     <a class="action primary" href="@download.Url"><Icon Name="download" />Download for Windows</a>
-                    <a class="arrow-link" href="@download.Notes">Release notes <Icon Name="external" /></a>
+                    <a class="arrow-link" href="@download.Notes" target="_blank" rel="noopener noreferrer">Release notes <Icon Name="external" /></a>
                 }
                 else if (software)
                 {
@@ -30,7 +30,7 @@
                 }
                 @if (Item.PublicSource)
                 {
-                    <a class="action" href="@Item.SourceUrl"><img src="/images/github.svg" alt="" width="19" height="19" />@(software ? "GitHub" : "View source") <Icon Name="external" /></a>
+                    <a class="action" href="@Item.SourceUrl" target="_blank" rel="noopener noreferrer"><img src="/images/github.svg" alt="" width="19" height="19" />@(software ? "GitHub" : "View source") <Icon Name="external" /></a>
                 }
             </div>
             @if (software && !released)
@@ -58,7 +58,7 @@
             <h2>@(software ? "Installation" : "Run from source")</h2>
             @if (!software)
             {
-                <p>Clone the <a href="@Item.RepositoryUrl">GitHub repository</a> and check out revision <code>@(Item.Revision![..7])</code>.</p>
+                <p>Clone the <a href="@Item.RepositoryUrl" target="_blank" rel="noopener noreferrer">GitHub repository</a> and check out revision <code>@(Item.Revision![..7])</code>.</p>
             }
             else if (!released)
             {
