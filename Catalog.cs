@@ -19,7 +19,7 @@ public static partial class Catalog
     public const string Name = "Strelok";
     public const string CopyrightHolder = "Rati Kotchuashvili";
     public const string GitHub = "https://github.com/rraattiii";
-    public const string Ideas = GitHub + "/My_Portfolio/issues/new";
+    public const string IdeasEmail = "strelokish@gmail.com";
     public const string Patreon = "https://www.patreon.com/cw/Strelok933";
 
     public static IEnumerable<SitePage> Pages()
