@@ -20,6 +20,7 @@ public static partial class Catalog
     public const string CopyrightHolder = "Rati Kotchuashvili";
     public const string GitHub = "https://github.com/rraattiii";
     public const string IdeasEmail = "strelokish@gmail.com";
+    public static string GmailComposeUrl => $"https://mail.google.com/mail/?view=cm&fs=1&to={Uri.EscapeDataString(IdeasEmail)}";
     public const string Patreon = "https://www.patreon.com/cw/Strelok933";
 
     public static IEnumerable<SitePage> Pages()
