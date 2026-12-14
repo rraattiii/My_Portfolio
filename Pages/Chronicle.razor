@@ -1,0 +1,196 @@
+@using static RatiKotchuashvili_Portfolio.ChronicleBeta
+
+<article class="wc">
+    <header class="opening">
+        <div class="shell opener">
+            <div class="pitch">
+                <p class="rubric"><img src="/images/chronicle/crest.svg" width="32" height="40" alt="" /> Mount &amp; Blade: Warband</p>
+                <h1>Warband <span>Chronicle</span></h1>
+                <p class="intro">Watch kingdoms rise and fall on the map, save by save. Track your character and army in a free companion for Native 1.174 single-player.</p>
+                <div class="choices">
+                    <a class="get" href="@Url" download><Icon Name="download" /> Download for Windows</a>
+                    <a class="watch" href="#atlas"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" /></svg> Watch demo</a>
+                </div>
+                <p class="build">v@(ChronicleBeta.Version) <b>·</b> Windows x64 <b>·</b> @Size <b>·</b> <span>Free</span></p>
+                <p class="caution"><strong>Unsigned beta.</strong> Back up your saves first. <a href="#install">Install guide</a></p>
+            </div>
+
+            <figure class="exhibit">
+                <a class="framed" data-index="0" href="@Plates[0].Full" aria-label="Enlarge the Historical Atlas">
+                    <img src="/images/chronicle/atlas-1088.webp" width="1920" height="1080" fetchpriority="high"
+                         srcset="/images/chronicle/atlas-576.webp 576w, /images/chronicle/atlas-1088.webp 1088w, /images/chronicle/atlas-1920.webp 1920w"
+                         sizes="(max-width: 910px) 90vw, (min-width: 1440px) 715px, 52vw" alt="@Plates[0].Alt" />
+                    <span class="enlarge"><Icon Name="expand" /></span>
+                </a>
+                <figcaption>
+                    <button type="button" data-step="-1" aria-label="Previous preview"><Icon Name="left" /></button>
+                    <span aria-live="polite"><strong>Historical Atlas</strong> <i>◆</i> Fictional campaign</span>
+                    <button type="button" data-step="1" aria-label="Next preview"><Icon Name="right" /></button>
+                </figcaption>
+            </figure>
+        </div>
+    </header>
+    <nav class="jump" aria-label="On this page">
+        <a href="#atlas">Atlas</a><a href="#gallery">Gallery</a><a href="#install">Install</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a>
+    </nav>
+
+    <section class="paper walk" aria-label="How it works">
+        <ol class="shell">
+            <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36V8q0-4 4-4h26v32H14a4 4 0 0 0 0 8h25M16 4v32m19 1v6M27 12v16m-6-6 6 6 6-6"/></svg>
+                <div><h2>Import a save</h2><p>Choose your Native save or try the fictional campaign before opening your own.</p></div>
+            </li>
+            <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 44V5m-4 39h9M12 9c10-10 18 8 30-1l-6 10 5 8c-11 10-21-9-29 0"/><circle cx="12" cy="5" r="2"/><path d="m24 13 3 4-3 5-3-5z"/></svg>
+                <div><h2>Keep playing</h2><p>Add saves after each session, or let Chronicle record new ones while it’s running.</p></div>
+            </li>
+            <li>
+                <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12 17 6l14 6 13-6v30l-13 6-14-6-13 6zM17 6v30m14-24v30"/><path stroke-dasharray="2 4" d="M9 31c6-19 15 11 27-11"/><path d="m34 15 6 6m0-6-6 6"/></svg>
+                <div><h2>Explore your history</h2><p>Compare two dates, replay the map or print a book of your travels through Calradia.</p></div>
+            </li>
+        </ol>
+    </section>
+
+    <section id="atlas" class="shell spread">
+        <div class="atlas-copy">
+            <p class="label">Historical Atlas</p>
+            <h2>Watch Calradia change</h2>
+            <p>Who held that castle a hundred days ago? Pick a settlement, highlight a kingdom or play through your saves to follow the shifting frontiers.</p>
+            <p>Each frame comes from a save you recorded. A town can change hands twice between saves and leave no trace. Borders are estimates based on who controls each settlement.</p>
+            <a class="text-link" href="#gallery">Browse screenshots <Icon Name="right" /></a>
+        </div>
+        <figure>
+            <video tabindex="0" width="1920" height="1080" controls playsinline preload="none" aria-label="The Reed Coast, a fictional Warband Chronicle campaign" aria-describedby="film-note"
+                   poster="/images/chronicle/atlas-1088.webp">
+                <source src="/video/chronicle-atlas.mp4" type="video/mp4" />
+                <a href="/video/chronicle-atlas.mp4">Open the silent video</a>
+            </video>
+            <figcaption id="film-note">27 seconds · Silent demo. Follow the fictional Reed Coast as it gains territory, then see the journal and illustrated campaign portrait.</figcaption>
+        </figure>
+    </section>
+
+    <section id="gallery" class="shell collection">
+        <p class="label">Inside the example campaign</p>
+        <h2>Leaf through the journal</h2>
+        <div class="plates">
+            @for (var index = 0; index < Plates.Length; index++)
+            {
+                var plate = Plates[index];
+                <a data-index="@index" href="@plate.Full">
+                    <figure>
+                        <div><img loading="lazy" width="576" height="324" src="@plate.Thumb" alt="@plate.Alt" />
+                            <span class="enlarge"><Icon Name="expand" /></span></div>
+                        <figcaption><h3>@plate.Title</h3><p>@plate.Description</p></figcaption>
+                    </figure>
+                </a>
+            }
+        </div>
+    </section>
+    <dialog aria-label="Campaign screenshots">
+        <div class="viewer">
+            <div class="viewer-head">
+                <a class="full" href="@Plates[0].Full" target="_blank" rel="noopener">Open full-size image <Icon Name="external" /></a>
+                <button type="button" class="close" aria-label="Close screenshot" autofocus><Icon Name="close" /></button>
+            </div>
+            <img alt="" />
+            <div>
+                <button type="button" data-step="-1" aria-label="Previous screenshot"><Icon Name="left" /></button>
+                <span aria-live="polite"></span>
+                <button type="button" data-step="1" aria-label="Next screenshot"><Icon Name="right" /></button>
+            </div>
+        </div>
+    </dialog>
+    <section id="install" class="paper">
+        <div class="shell two">
+            <div>
+                <p class="label">Windows x64 · Free beta</p>
+                <h2>Getting started</h2>
+                <ol>
+                    <li>Download the ZIP. Keep a separate copy of your game saves before trying this beta.</li>
+                    <li>In Downloads, right-click the ZIP, choose <strong>Extract All</strong>, then <strong>Extract</strong>.</li>
+                    <li>Open <strong>WarbandChronicle.exe</strong> in the new folder. Keep the other files with it.</li>
+                    <li>Choose <strong>Explore an example campaign</strong> or <strong>Find my saves</strong>. For your own journal, start with your earliest available save.</li>
+                </ol>
+                <a class="get" href="@Url" download><Icon Name="download" /> Download for Windows <span>@Size</span></a>
+                <p class="fine">v@(ChronicleBeta.Version) is unsigned. Windows may warn you. If you’re unsure, stop and check the source. The enclosed guides still refer to the closed test and a future GitHub release. This page is the current download.</p>
+                <details class="verify">
+                    <summary>Verify the download (SHA-256)</summary>
+                    <p>@Filename<br />@Bytes.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) bytes</p>
+                    <code id="digest">@Sha256</code>
+                    <div class="tools">
+                        <button type="button" data-copy="digest" hidden>Copy checksum</button>
+                        <a href="@Checksum" download>Download .sha256</a>
+                        <span role="status"></span>
+                    </div>
+                    <p>Compare the ZIP’s SHA-256 with the full value above. If they differ, don’t open it. A match confirms the file is identical to this release.</p>
+                </details>
+            </div>
+            <div>
+                <h2>Compatibility</h2>
+                <table>
+                    <caption class="sr-only">Requirements for beta @(ChronicleBeta.Version)</caption>
+                    <tbody>
+                        <tr><th scope="row">System</th><td>Tested on Windows 11, x64</td></tr>
+                        <tr><th scope="row">Game</th><td>Mount &amp; Blade: Warband</td></tr>
+                        <tr><th scope="row">Saves</th><td>Native 1.174, single-player</td></tr>
+                        <tr><th scope="row">Setup</th><td>Portable ZIP with .NET included</td></tr>
+                        <tr><th scope="row">Account</th><td>None required</td></tr>
+                        <tr><th scope="row">Internet</th><td>Works offline after download</td></tr>
+                        <tr><th scope="row">Price</th><td>Free</td></tr>
+                    </tbody>
+                </table>
+                <p class="fine">For your own saves, keep Warband’s Native files installed. If Chronicle can’t find them, choose your save folder and the game’s <strong>Modules\Native</strong> folder in Advanced settings.</p>
+                <p class="fine">Mods, DLC, older save versions and Linux are unsupported. Other Windows versions are unverified. First launch and large map redraws can take time. Performance alongside the game still needs testing.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="shell two" id="privacy">
+        <div>
+            <p class="label">Privacy &amp; backups</p>
+            <h2>Your saves stay yours</h2>
+            <p>Chronicle reads your saves without editing them. Your journal, preferences and waiting copies stay on your PC under <code>%LOCALAPPDATA%\Warband Chronicle</code>. The app doesn’t upload campaign data or send telemetry.</p>
+            <p>Automatic recording and starting with Windows are optional. Both are off on a fresh profile. An upgrade keeps your choices.</p>
+            <p>Turn on <strong>Back up my saves</strong> before importing if you want recovery copies. A journal entry alone can’t restore a save. Verify the copy in Backups before relying on it. Loading an exported copy in Warband still needs testing.</p>
+        </div>
+        <div id="changes">
+            <p class="label">Release notes</p>
+            <h2>What’s new in @(ChronicleBeta.Version)</h2>
+            <ul>@foreach (var change in Changes) { <li>@change</li> }</ul>
+            <a class="text-link" href="@Item.RepositoryUrl">Project on GitHub <Icon Name="external" /></a>
+        </div>
+    </section>
+    <section class="shell questions" id="faq">
+        <p class="label">Help</p>
+        <h2>Frequently asked questions</h2>
+        <div class="faq-grid">
+            @foreach (var group in Questions.Chunk(9))
+            {
+                <div>
+                    @foreach (var (question, answer) in group)
+                    {
+                        <details><summary>@question</summary><p>@answer</p></details>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+    <section class="shell two final-notes" id="feedback">
+        <div>
+            <h2>Found a problem?</h2>
+            <p>Describe what happened in a public GitHub issue, or email me at <a href="mailto:@Catalog.IdeasEmail">@Catalog.IdeasEmail</a>. Leave out saves, local paths, private screenshots and personal information.</p>
+            <a class="text-link" href="@Issues">Report a problem on GitHub <Icon Name="external" /></a>
+            <details>
+                <summary>Bug report template</summary>
+                <pre id="report">@Template</pre>
+                <div class="tools"><button type="button" data-copy="report" hidden>Copy template</button><span role="status"></span></div>
+            </details>
+        </div>
+        <div>
+            <h2>Support my work</h2>
+            <p>I make tools for games I still play. Warband Chronicle is free and will stay free. If you’d like to help me keep working on projects like this one, you can join me on Patreon.</p>
+            <a class="text-link" href="@Catalog.Patreon" target="_blank" rel="noopener noreferrer">Visit Patreon <Icon Name="external" /></a>
+        </div>
+    </section>
+    <p class="shell notice">Warband Chronicle is an independent, unofficial fan project. It is not affiliated with or endorsed by TaleWorlds Entertainment. Mount &amp; Blade: Warband belongs to its respective rights holders.</p>
+</article>

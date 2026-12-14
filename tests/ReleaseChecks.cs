@@ -4,11 +4,45 @@ using System.Net;
 using System.Text.Json;
 using RatiKotchuashvili_Portfolio;
 
+var beta = Catalog.Featured.Single(item => item.Slug == ChronicleBeta.Slug);
+if (beta.Asset is not null || beta.PublicVersion is not null || beta.Version != ChronicleBeta.Version)
+    throw new Exception("Chronicle uses a single, local release.");
+ChronicleBeta.Verify("wwwroot");
+
+// Corrupt local fixtures must never pass the gate, even with a plausible sidecar.
+var temp = Directory.CreateTempSubdirectory("chronicle-release-");
+try
+{
+    var file = Path.Combine(temp.FullName, ChronicleBeta.Url.TrimStart('/'));
+    Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+    File.Copy(Path.Join("wwwroot", ChronicleBeta.Checksum), file + ".sha256");
+    using (var invalid = File.Create(file)) invalid.SetLength(ChronicleBeta.Bytes);
+    try
+    {
+        ChronicleBeta.Verify(temp.FullName);
+        throw new Exception("Accepted an altered Chronicle ZIP.");
+    }
+    catch (InvalidDataException) { }
+    File.Copy(Path.Join("wwwroot", ChronicleBeta.Url), file, true);
+    File.WriteAllText(file + ".sha256", "mismatch");
+    try
+    {
+        ChronicleBeta.Verify(temp.FullName);
+        throw new Exception("Accepted an altered Chronicle checksum.");
+    }
+    catch (InvalidDataException) { }
+}
+finally
+{
+    temp.Delete(recursive: true);
+}
+Console.WriteLine("Chronicle passed the local download checks.");
+
 var tfm = Catalog.Featured.Single(item => item.Slug == "tfm-chat-logger");
 if (tfm.RepositoryUrl != "https://github.com/rraattiii/TFM-Chat-Logger-Releases" || tfm.PublicSource)
     throw new Exception("TFM downloads must use the separate distribution repository.");
 
-foreach (var project in Catalog.Featured)
+foreach (var project in Catalog.Featured.Where(p => p.Asset is not null))
 {
     var handler = new GithubFixture();
     var unpublished = project with { PublicVersion = null };

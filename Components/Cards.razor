@@ -1,7 +1,9 @@
 <div class="cards">
     @foreach (var item in Catalog.Featured)
     {
-        var release = Downloads.GetValueOrDefault(item.Slug);
+        var release = item.Slug == ChronicleBeta.Slug
+            ? new Download(ChronicleBeta.Version, ChronicleBeta.Url, item.Path + "#changes")
+            : Downloads.GetValueOrDefault(item.Slug);
         <article class="card">
             <img class="cover" src="/images/@item.Cover" width="1920" height="620" alt="" />
             <div class="card-body">

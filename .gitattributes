@@ -1,3 +1,4 @@
 /wwwroot/downloads/** -text
+/wwwroot/downloads/**/*.sha256 whitespace=cr-at-eol
 *.mp4 binary
 *.webp binary

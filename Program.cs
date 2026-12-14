@@ -7,6 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 var root = app.Environment.WebRootPath;
 var pages = new Dictionary<string, string>();
+ChronicleBeta.Verify(root);
 var releases = await Releases.LoadAsync(Catalog.Featured);
 
 await using (var renderer = new HtmlRenderer(app.Services, app.Services.GetRequiredService<ILoggerFactory>()))
@@ -27,6 +28,11 @@ await using (var renderer = new HtmlRenderer(app.Services, app.Services.GetRequi
 
 if (exporting)
 {
+    var ns = (System.Xml.Linq.XNamespace)"http://www.sitemaps.org/schemas/sitemap/0.9";
+    var sitemap = new System.Xml.Linq.XElement(ns + "urlset", pages.Keys.Where(p => p.EndsWith('/'))
+        .Select(p => new System.Xml.Linq.XElement(ns + "url",
+            new System.Xml.Linq.XElement(ns + "loc", "https://kotchuashvili.com" + p))));
+    sitemap.Save(Path.Combine(root, "sitemap.xml"));
     foreach (var (url, html) in pages)
     {
         var name = url.EndsWith('/') ? url + "index.html" : url;
@@ -38,7 +44,11 @@ if (exporting)
     return;
 }
 
-app.UseFileServer();
+var files = new FileServerOptions();
+var types = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
+types.Mappings[".sha256"] = "text/plain";
+files.StaticFileOptions.ContentTypeProvider = types;
+app.UseFileServer(files);
 app.UseRouting();
 foreach (var (route, html) in pages)
     app.MapGet(route, () => Results.Content(html, "text/html"));

@@ -1,6 +1,7 @@
 @{
-    var title = Page.Path == "/" ? Page.Title : $"{Page.Title} — {Catalog.Name}";
-    var image = Page.Project?.Cover ?? Page.Project?.Shots[0].File;
+    var chronicle = Page.Project?.Slug == ChronicleBeta.Slug;
+    var title = chronicle ? ChronicleBeta.Title : Page.Path == "/" ? Page.Title : $"{Page.Title} — {Catalog.Name}";
+    var image = chronicle ? "chronicle/share.jpg" : Page.Project?.Cover ?? Page.Project?.Shots.FirstOrDefault()?.File;
 }
 <html lang="en">
 <head>
@@ -28,12 +29,34 @@
         }
         <meta property="og:type" content="website" />
     }
-    @if (Page.Project is not null)
+    @if (chronicle)
+    {
+        <meta property="og:image:alt" content="Historical Atlas showing the fictional Reed Coast campaign" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="preload" as="font" href="/fonts/alegreya-latin.woff2" type="font/woff2" crossorigin="anonymous" />
+        <link rel="preload" as="image" type="image/webp" href="/images/chronicle/coast.webp" fetchpriority="high" />
+        <link rel="stylesheet" href="/css/chronicle.css" />
+        <script src="/chronicle.js" defer></script>
+        <script type="application/ld+json">@((MarkupString)System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object>
+        {
+            ["@context"] = "https://schema.org",
+            ["@type"] = "SoftwareApplication",
+            ["name"] = Page.Project!.Title,
+            ["url"] = "https://kotchuashvili.com" + Page.Path,
+            ["description"] = Page.Description,
+            ["applicationCategory"] = "UtilitiesApplication",
+            ["operatingSystem"] = "Windows 11 x64",
+            ["softwareVersion"] = ChronicleBeta.Version,
+            ["downloadUrl"] = "https://kotchuashvili.com" + ChronicleBeta.Url,
+            ["offers"] = new Dictionary<string, string> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" }
+        }))</script>
+    }
+    else if (Page.Project is not null)
     {
         <script src="/gallery.js" defer></script>
     }
 </head>
-<body>
+<body class="@(chronicle ? "chronicle" : null)">
     <a class="skip" href="#main">Skip to content</a>
     <header class="mast">
         <div class="shell mast-inner">
@@ -50,7 +73,11 @@
     </header>
 
     <main id="main">
-        @if (Page.Project is { } project)
+        @if (chronicle)
+        {
+            <Chronicle Item="Page.Project!" />
+        }
+        else if (Page.Project is { } project)
         {
             <Details Item="project" Release="Downloads.GetValueOrDefault(project.Slug)" />
         }

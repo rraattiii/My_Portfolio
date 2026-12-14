@@ -60,30 +60,9 @@ public static partial class Catalog
             InstallerSha256: "e98b55221ca07c37f020245308bee5e90d9ed73f2bbdcdf6d96f812e49cddb7e",
             Note: "This unofficial app uses optical character recognition (OCR) to read visible chat, including whispers. It can miss messages or misread names. The reader is tuned for English."),
 
-        new("warband-chronicle", "Warband Chronicle", "WARBAND-CHRONICLE",
-            "Turn your Mount & Blade: Warband saves into a campaign journal. Track your army, gold and alliances over time.",
-            "Windows x64", "First release pending",
-            [
-                "Compare two saves to see who joined your company, what you spent and how your character changed.",
-                "Review troop counts, prisoners and weekly wages alongside the gold in your treasury.",
-                "Follow wars and truces, track changes in your standing with lords and see who holds each settlement.",
-                "Revisit finished quests and current objectives. Your campaign stays offline and the app leaves saves unchanged."
-            ],
-            [
-                "Use Download for Windows to get WarbandChronicle-win-x64.zip from GitHub Releases.",
-                "Right-click the ZIP and choose Extract All. Keep the Assets and Licenses folders beside the program.",
-                "Open WarbandChronicle.exe, choose Import Save and select your Native campaign’s .sav file.",
-                "Import another save after your next session to compare the two entries."
-            ],
-            [
-                new("warband/chronicle.jpg", "Campaign timeline and changes between two saves"),
-                new("warband/character.jpg", "Character skills, renown and experience"),
-                new("warband/army.jpg", "Troops, prisoners and weekly wages"),
-                new("warband/treasury.jpg", "Gold and expenses over five saves"),
-                new("warband/realm.jpg", "Diplomatic relations between kingdoms"),
-                new("warband/quests.jpg", "Active and completed quests")
-            ],
-            Cover: "warband.jpg", Asset: "WarbandChronicle-win-x64.zip",
-            Note: "This unofficial companion requires a single-player save from Mount & Blade: Warband Native 1.174. Modded campaigns aren’t supported.")
+        new(ChronicleBeta.Slug, "Warband Chronicle", "WARBAND-CHRONICLE",
+            "Replay the political map of Mount & Blade: Warband, follow your army and turn your saved games into an illustrated campaign journal.",
+            "Windows x64", ChronicleBeta.Version, [], [], [],
+            Cover: "chronicle/coast.webp")
     ];
 }
