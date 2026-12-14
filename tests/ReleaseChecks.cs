@@ -61,6 +61,10 @@ foreach (var project in Catalog.Featured.Where(p => p.Asset is not null))
 
     var valid = new GithubFixture { Json = Fixture() };
     var result = await Releases.LoadAsync([published], valid);
+    var interrupted = new GithubFixture { Json = Fixture(), TimeoutOnce = true };
+    var retry = await Releases.LoadAsync([published], interrupted);
+    if (interrupted.Calls != 2 || retry[project.Slug] != result[project.Slug])
+        throw new Exception("Transient metadata failure did not recover safely.");
     var download = result[project.Slug];
     if (valid.Endpoint != $"https://api.github.com/repos/rraattiii/{project.Repo}/releases/tags/v1.2.3" ||
         download.Url != expected || download.Version != "v1.2.3" ||
@@ -94,12 +98,14 @@ foreach (var project in Catalog.Featured.Where(p => p.Asset is not null))
 
 sealed class GithubFixture : HttpMessageHandler
 {
-    public bool Requested { get; private set; }
+    public bool Requested => Calls > 0;
+    public int Calls { get; private set; }
+    public bool TimeoutOnce { get; init; }
     public string? Endpoint { get; private set; }
     public string Json { get; init; } = "";
     protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken token)
     {
-        Requested = true;
+        if (++Calls == 1 && TimeoutOnce) throw new TaskCanceledException();
         Endpoint = request.RequestUri?.AbsoluteUri;
         return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(Json) });
     }

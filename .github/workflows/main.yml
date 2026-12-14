@@ -20,6 +20,9 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Publish Project
+        env:
+          # Read-only GitHub release lookup during static rendering only.
+          SITE_RELEASE_LOOKUP: ${{ github.token }}
         run: dotnet publish -c Release -o release --nologo
 
       - name: Check static output

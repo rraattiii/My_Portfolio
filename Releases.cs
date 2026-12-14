@@ -11,8 +11,12 @@ public static class Releases
     public static async Task<Dictionary<string, Download>> LoadAsync(IEnumerable<Project> projects, HttpMessageHandler? handler = null)
     {
         var downloads = new Dictionary<string, Download>();
-        using var http = new HttpClient(handler ?? new HttpClientHandler()) { Timeout = TimeSpan.FromSeconds(12) };
+        using var http = new HttpClient(handler ?? new HttpClientHandler()) { Timeout = TimeSpan.FromSeconds(30) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("kotchuashvili-site/1.0");
+
+        if (handler is null && Environment.GetEnvironmentVariable("GITHUB_ACTIONS") == "true" &&
+            Environment.GetEnvironmentVariable("SITE_RELEASE_LOOKUP") is { Length: > 0 } token)
+            http.DefaultRequestHeaders.Authorization = new("Bearer", token);
 
         foreach (var project in projects)
         {
@@ -21,8 +25,19 @@ public static class Releases
             var release = $"{project.RepositoryUrl}/releases";
             var name = project.Asset.Replace("{version}", version);
             var url = $"{release}/download/{tag}/{name}";
-            var json = await http.GetStringAsync(
-                $"https://api.github.com/repos/rraattiii/{project.Repo}/releases/tags/{tag}");
+            var endpoint = $"https://api.github.com/repos/rraattiii/{project.Repo}/releases/tags/{tag}";
+            string json;
+            try
+            {
+                json = await http.GetStringAsync(endpoint);
+            }
+            catch (Exception ex) when (ex is TaskCanceledException or HttpRequestException
+                   { StatusCode: null or System.Net.HttpStatusCode.RequestTimeout or >= System.Net.HttpStatusCode.InternalServerError })
+            {
+                // Retry the read once. Never relax version, publication or checksum checks.
+                await Task.Delay(TimeSpan.FromSeconds(2));
+                json = await http.GetStringAsync(endpoint);
+            }
             if (!IsPublicAsset(json, tag, url, project.InstallerSha256))
                 throw new InvalidOperationException($"Missing or mismatched release asset for {project.Title} {tag}");
             downloads.Add(project.Slug, new(tag, url, $"{release}/tag/{tag}"));
