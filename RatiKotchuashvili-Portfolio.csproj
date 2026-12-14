@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>RatiKotchuashvili_Portfolio</RootNamespace>
-    <DefaultItemExcludes>$(DefaultItemExcludes);artifacts/**;backup/**;dist/**;portfolio-deploy/**;release/**;_framework/**;sample-data/**;lib/**</DefaultItemExcludes>
+    <DefaultItemExcludes>$(DefaultItemExcludes);artifacts/**;analytics/**;backup/**;dist/**;portfolio-deploy/**;release/**;_framework/**;sample-data/**;lib/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>

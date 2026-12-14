@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Site analytics · Strelok</title>
+<link rel="stylesheet" href="dashboard.css">
+<link rel="icon" type="image/svg+xml" href="strelok.svg">
+<script defer src="dashboard.js"></script>
+</head>
+<body>
+<header><div class="shell mast">
+  <div class="brand"><img src="strelok.svg" alt="Strelok" width="114" height="22"><span>Analytics</span></div>
+  <div class="privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3m-4 5v2"/></svg><span id="privacy">Private dashboard</span></div>
+</div></header>
+<main class="shell">
+  <div id="preview" hidden>
+    <div class="group" aria-label="Data" role="group"><button id="sample" aria-pressed="true">Sample data</button><button id="activity" aria-pressed="false">Local activity</button></div>
+    <span id="mode-note">Illustrative numbers only. No live traffic.</span>
+  </div>
+  <div class="top">
+    <div><h1>Site overview</h1><div class="meta"><span id="domain">kotchuashvili.com</span> <span>·</span> <span id="dates"></span></div></div>
+    <div class="controls">
+      <select id="project" aria-label="Project"><option value="">All projects</option></select>
+      <select id="period" aria-label="Date range">
+        <option value="1">Today</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option>
+        <option value="month">This month</option><option value="90">Last 90 days</option><option value="180">Last 180 days</option>
+      </select>
+      <button class="icon" id="refresh" title="Refresh" aria-label="Refresh data"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 10-2 7M20 4v7h-7"/></svg></button>
+    </div>
+  </div>
+  <div id="filters" hidden></div>
+  <div id="status" role="status"></div>
+  <div id="report" hidden>
+    <section aria-label="Totals" id="totals" class="totals"></section>
+    <section class="panel chart">
+      <div class="section-head"><div><h2 id="chart-title">Download requests</h2><small id="chart-detail">Daily totals</small></div>
+        <div class="group" id="interval" aria-label="Group by" role="group"><button data-interval="day" aria-pressed="true">Daily</button><button data-interval="week" aria-pressed="false">Weekly</button><button data-interval="month" aria-pressed="false">Monthly</button></div>
+      </div>
+      <div id="chart"></div>
+      <details id="data-table"><summary>Show figures</summary><div class="table-wrap" id="figures"></div></details>
+    </section>
+    <section class="panel" id="projects-panel">
+      <div class="section-head"><h2>Projects</h2><span class="muted">Ranked by visitors</span></div>
+      <div class="table-wrap"><table><thead><tr><th>Project</th><th>Visitors</th><th>Requests</th><th>Conversion</th><th>Patreon clicks</th></tr></thead><tbody id="projects"></tbody></table></div>
+      <button id="more" class="more" hidden></button>
+    </section>
+    <div class="split">
+      <section class="panel"><div class="section-head"><h2>Traffic sources</h2></div><div id="sources"></div></section>
+      <section class="panel"><div class="section-head"><h2>Countries</h2></div><div id="countries"></div></section>
+    </div>
+    <section class="panel">
+      <div class="section-head"><h2>Requests by version</h2></div>
+      <div id="versions" class="table-wrap"></div>
+    </section>
+    <details class="explain"><summary>How these numbers are counted</summary>
+      <p>Visitors are distinct consenting browsers with activity in this period. A random browser ID expires after 30 days. A new device, a reset ID or cleared storage can count again. Visitors can appear under several projects or sources.</p>
+      <p>A project visit is a visit to its page or a click on its download button elsewhere on the site. Conversion is the share of visitors who requested a download at least once. Repeat requests count toward the total only. Unreleased projects have no conversion rate.</p>
+      <p>Requests count download button clicks. Direct file links, completed transfers, installations and in-app use aren’t measured. Patreon clicks don’t indicate paid memberships.</p>
+      <p>Sources come from the referring site or an approved campaign label. Countries use Cloudflare’s country code when available. Local requests show as unknown. Dates use Tbilisi time, weeks start Monday, and the first and last buckets may be partial. Records expire after 180 days.</p>
+    </details>
+  </div>
+  <footer><span id="updated"></span><span>Website only · Tbilisi time</span></footer>
+</main>
+</body></html>

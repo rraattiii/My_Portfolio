@@ -35,6 +35,23 @@ await using (var renderer = new HtmlRenderer(app.Services, app.Services.GetRequi
 
 if (exporting)
 {
+    // Optional input for the analytics build. Keep this outside the Pages upload.
+    if (Environment.GetEnvironmentVariable("EXPORT_ANALYTICS_CATALOG") == "1")
+    {
+        var projects = Catalog.Featured.Concat(Catalog.Archive).Select(item =>
+        {
+            var release = item.Slug == ChronicleBeta.Slug
+                ? new Download(ChronicleBeta.Version, ChronicleBeta.Url, "")
+                : releases.GetValueOrDefault(item.Slug);
+            return new {
+                id = item.Slug, name = item.Title, cover = item.Cover,
+                version = release?.Version.TrimStart('v'), url = release?.Url
+            };
+        });
+        await File.WriteAllTextAsync(Path.Combine(root, "..", "analytics-projects.json"),
+            System.Text.Json.JsonSerializer.Serialize(projects));
+    }
+
     var ns = (System.Xml.Linq.XNamespace)"http://www.sitemaps.org/schemas/sitemap/0.9";
     var sitemap = new System.Xml.Linq.XElement(ns + "urlset", pages.Keys.Where(p => p.EndsWith('/'))
         .Select(p => new System.Xml.Linq.XElement(ns + "url",

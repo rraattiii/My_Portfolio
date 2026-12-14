@@ -1,0 +1,15 @@
+{
+  "name": "strelok-analytics",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "vars": { "OWNER_EMAIL": "strelokish@gmail.com" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "strelok-analytics",
+    "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+    "migrations_dir": "migrations"
+  }],
+  "triggers": { "crons": ["10 20 * * *"] }
+}

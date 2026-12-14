@@ -11,3 +11,10 @@ release/
 *.suo
 *.cache
 *.lscache
+
+analytics/.build/
+analytics/.wrangler/
+analytics/.dev.vars*
+analytics/node_modules/
+analytics/*.sqlite*
+analytics/wrangler.jsonc
