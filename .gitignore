@@ -14,6 +14,7 @@ release/
 
 analytics/.build/
 analytics/.wrangler/
+analytics/.cloudflare/
 analytics/.dev.vars*
 analytics/node_modules/
 analytics/*.sqlite*

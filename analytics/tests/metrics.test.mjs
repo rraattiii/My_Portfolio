@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {catalog as projects} from '../.build/bundle.mjs';
 import {openDatabase,sampleData} from '../local-db.mjs';
 import {collect,cleanup,dayAt,insert,normalize,report} from '../metrics.mjs';
 import {serveDashboard} from '../private/routes.mjs';
@@ -76,7 +76,6 @@ test('the real dashboard entry fails closed without authenticated owner identity
   assert.equal((await response.json()).summary.visitors,0);
 });
 test('sample figures never include unreleased downloads or contaminate local activity',async()=>{
-  const projects=JSON.parse(readFileSync(new URL('../../artifacts/site-metrics/analytics-projects.json',import.meta.url)));
   const preview=openDatabase(),sample=sampleData(projects);
   assert.equal(preview.sql.prepare('SELECT COUNT(*) AS n FROM events').get().n,0);
   assert.equal(sample.sql.prepare("SELECT COUNT(*) AS n FROM events WHERE project='spore-legacy' AND kind='download'").get().n,0);

@@ -10,6 +10,8 @@ jobs:
     permissions:
       contents: read
     runs-on: ubuntu-latest
+    env:
+      STATS_ENDPOINT: "https://strelok-analytics.strelok933.workers.dev/event"
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -23,6 +25,7 @@ jobs:
         env:
           # Read-only GitHub release lookup during static rendering only.
           SITE_RELEASE_LOOKUP: ${{ github.token }}
+          EXPORT_ANALYTICS_CATALOG: "1"
         run: dotnet publish -c Release -o release --nologo
 
       - name: Check static output
@@ -33,10 +36,23 @@ jobs:
           test -s release/wwwroot/404.html
           grep -q 'kotchuashvili.com' release/wwwroot/CNAME
 
+      - name: Setup Node for website analytics
+        if: env.STATS_ENDPOINT != ''
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Prepare opt-in website analytics
+        if: env.STATS_ENDPOINT != ''
+        run: |
+          node analytics/prepare.mjs --cloud
+          node analytics/check-pages.mjs
+          node --test analytics/tests/metrics.test.mjs
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: release/wwwroot
+          path: ${{ env.STATS_ENDPOINT != '' && 'analytics/.build/pages' || 'release/wwwroot' }}
 
   # Wait for a finalized Pages artifact before looking it up in the deployment job.
   deploy:

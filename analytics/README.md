@@ -1,6 +1,6 @@
 # Strelok site analytics
 
-This is a local preview. The normal GitHub Pages workflow serves the uninstrumented website. No dashboard assets, test data or database are in the public site. Nothing runs inside an application.
+Open [Analytics](https://kotchuashvili.com/analytics/) and sign in with strelokish@gmail.com. The website stays on GitHub Pages. The private dashboard and its data live on Cloudflare. Only browsers that choose **Allow** in the website footer contribute to the reports. Nothing runs inside the downloadable applications.
 
 ## Using the preview
 
@@ -10,7 +10,7 @@ Double-click [Start-Preview.cmd](Start-Preview.cmd) when the preview is stopped.
 - [Local activity](http://127.0.0.1:6013/analytics/?data=local) uses a separate SQLite database. Visit the [test site](http://127.0.0.1:6012/?utm_source=reddit), select **Allow** in the footer, visit a project, then refresh the report. Download links and Patreon links still perform their ordinary actions. Local country is unknown.
 - [Turn off](http://127.0.0.1:6012/) in the footer removes the browser ID. DNT or Global Privacy Control prevents collection. Visitors who decline, clear storage or block JavaScript may be missing from the totals.
 
-Local servers bind only to 127.0.0.1. Local preview access is limited to this computer, with no email sign-in. Other people or software with access to this computer can open it. The local database stays in `.build/local.sqlite`. The fixture database exists in memory only. The owner address for a future protected deployment is strelokish@gmail.com.
+Local servers bind only to 127.0.0.1. Local preview access is limited to this computer, with no email sign-in. Other people or software with access to this computer can open it. The local database stays in `.build/local.sqlite`. The fixture database exists in memory only. Neither preview mode connects to production data.
 
 ## Definitions
 
@@ -35,12 +35,24 @@ node analytics/preview.mjs
 
 The optional .NET export writes a separate project manifest above wwwroot. Preparation produces a separate instrumented copy in `analytics/.build/site`. The isolated browser script posts to the event endpoint after consent. It never intercepts or redirects a download.
 
-## Hosting design for a future review
+## Production
 
-No cloud resources were created. The hosted entry in `worker.mjs` expects a D1 binding named DB and a Cloudflare Access identity for the designated email. It rejects missing or mismatched identities before serving the dashboard, JavaScript, styles or reports. The production entry has no sample mode. Local preview code is a separate entry point.
+The [Cloudflare Access application](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) must protect `strelok-analytics.strelok933.workers.dev/analytics` and all child paths with a single allow rule for the owner email. The Worker also checks the authenticated address against `OWNER_EMAIL` before serving any dashboard file or report. Keep the Worker free of static asset bindings so every report request goes through this check. Sample mode is unavailable on the Worker.
 
-A possible setup keeps GitHub Pages and uses a workers.dev hostname. Protect the entire /analytics path with an owner-only [Cloudflare Access policy](https://developers.cloudflare.com/workers/configuration/cloudflare-access/). Keep /event available for website POSTs. The Worker reads ctx.access directly without an assets binding. Test the policy and sign-in on the real hostname before enabling collection. The account, Access application and Worker have not been configured or tested remotely.
+`/event` accepts website POSTs. The site uses only the public collector URL. Secrets, database files, diagnostic data and private reports never belong in GitHub Pages. The Pages workflow checks and uploads only `analytics/.build/pages`, which contains a redirect for `/analytics/`. To pause new collection from the website, clear `STATS_ENDPOINT` in the workflow and redeploy. This also removes the redirect. The [direct dashboard link](https://strelok-analytics.strelok933.workers.dev/analytics/) remains available to the owner.
 
-The example Wrangler settings describe the owner, database binding, SQL migrations and daily retention job. Generate the production bundle with a verified HTTPS STATS_ENDPOINT ending in /event and `node analytics/prepare.mjs --cloud`. Only the generated site subdirectory belongs in Pages. Never upload the parent directory. The existing workflow does not perform this step. Rebuild the collector and website together when versions change.
+After changing projects or release versions, rebuild the site export as above. Update the Worker before publishing the corresponding site change. From the repository root, with a signed-in Wrangler and a local `analytics/wrangler.jsonc` copied from the example with the correct D1 database ID, run
 
-Review collection consent and retention before enabling public statistics. Public click reports are estimates and may include bots. Set appropriate request limits before public exposure. Monitor [Worker requests](https://developers.cloudflare.com/workers/platform/pricing/) and [D1 reads and writes](https://developers.cloudflare.com/d1/platform/pricing/). Reports query the selected date window for each breakdown, so large ranges or frequent refreshes increase read use.
+```powershell
+$env:STATS_ENDPOINT = 'https://strelok-analytics.strelok933.workers.dev/event'
+node analytics/prepare.mjs --cloud
+node analytics/check-pages.mjs
+node --test analytics/tests/metrics.test.mjs
+Set-Location analytics
+npx wrangler d1 migrations apply strelok-analytics --remote
+npx wrangler deploy
+```
+
+Check that opening the dashboard and its report signed out requires sign-in. Confirm the owner can load the report and the public event endpoint still accepts website activity. The daily cleanup runs at 00:10 in Tbilisi.
+
+Counts are estimates. Public events can include bots or fabricated requests. Monitor [Worker requests](https://developers.cloudflare.com/workers/platform/pricing/) and [D1 reads and writes](https://developers.cloudflare.com/d1/platform/pricing/). Reports query the selected date window for each breakdown, so large ranges and frequent refreshes increase read use.
