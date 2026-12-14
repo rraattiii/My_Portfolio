@@ -28,7 +28,9 @@ The gallery and silent film show the built-in fictional Reed Coast example. Keep
 
 The app galleries use sample data from the project documentation. Archive images are taken from the linked public projects, including example data and source views. The site uses a custom pixel wordmark and self-hosted Inter with its OFL license. GitHub and Patreon marks come from [Simple Icons](https://simpleicons.org/).
 
-The TFM card uses Steam artwork. It remains the property of its respective owner.
+The game covers use the original Steam artwork. The images remain the property of their respective owners.
 
 - [Transformice](https://store.steampowered.com/app/335240/Transformice/) by Atelier 801 · [Steam banner](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/335240/library_hero.jpg), September 2019
-Legacy Warband images in the source checkout are excluded from the site export.
+- [Mount & Blade: Warband](https://store.steampowered.com/app/48700/Mount__Blade_Warband/) by TaleWorlds Entertainment · [Steam banner](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/48700/library_hero.jpg), September 2019
+
+The old screenshots in `wwwroot/images/warband/` are excluded from the site export.

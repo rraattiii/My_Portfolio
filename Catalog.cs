@@ -63,6 +63,6 @@ public static partial class Catalog
         new(ChronicleBeta.Slug, "Warband Chronicle", "WARBAND-CHRONICLE",
             "A journal for Mount & Blade: Warband. Pick two saves to see which castles changed hands and how many troops you gained or lost.",
             "Windows x64", ChronicleBeta.Version, [], [], [],
-            Cover: "chronicle/coast.webp")
+            Cover: "warband.jpg")
     ];
 }

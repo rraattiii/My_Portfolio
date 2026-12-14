@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <Compile Remove="tests/**/*.cs" />
-    <Content Remove="wwwroot/images/warband.jpg;wwwroot/images/warband/**;wwwroot/lib/**;wwwroot/sample-data/**;wwwroot/cv/**;wwwroot/favicon.png;wwwroot/icon-192.png;wwwroot/RatiKotchuashvili-Portfolio.styles.css" />
+    <Content Remove="wwwroot/images/warband/**;wwwroot/lib/**;wwwroot/sample-data/**;wwwroot/cv/**;wwwroot/favicon.png;wwwroot/icon-192.png;wwwroot/RatiKotchuashvili-Portfolio.styles.css" />
   </ItemGroup>
 
   <!-- GitHub Pages only receives wwwroot. Render every URL at publish time. -->
