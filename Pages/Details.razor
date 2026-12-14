@@ -4,13 +4,13 @@
 }
 <div class="shell project">
     <a class="breadcrumb" href="@(software ? "/projects/" : "/projects/#archive")">
-        <Icon Name="left" /> @(software ? "All projects" : "Project archive")
+        <Icon Name="left" /> @(software ? "All projects" : "Earlier projects")
     </a>
     <div class="project-overview">
         <div class="info">
-            @if (software)
+            @if (software && !released)
             {
-                <span class="status @(released ? "available" : null)">@(released ? "Available" : "In development")</span>
+                <span class="version">In development</span>
             }
             <h1>@Item.Title</h1>
             <p class="lead">@Item.Summary</p>
@@ -30,7 +30,7 @@
                 }
                 @if (Item.PublicSource)
                 {
-                    <a class="action" href="@Item.SourceUrl"><img src="/images/github.svg" alt="" />@(software ? "GitHub" : "View source") <Icon Name="external" /></a>
+                    <a class="action" href="@Item.SourceUrl"><img src="/images/github.svg" alt="" width="19" height="19" />@(software ? "GitHub" : "View source") <Icon Name="external" /></a>
                 }
             </div>
             @if (software && !released)
@@ -42,7 +42,7 @@
     </div>
     <div class="instructions">
         <section>
-            <h2>Features</h2>
+            <h2>@(software ? "Using the logger" : "What it does")</h2>
             <ul>
                 @foreach (var feature in Item.Features)
                 {

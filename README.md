@@ -26,7 +26,7 @@ The gallery and silent film show the built-in fictional Reed Coast example. Keep
 
 ## Assets
 
-The app galleries use sample data from the project documentation. Archive images are taken from the linked public projects, including example data and source views. Inter and Space Grotesk are self-hosted with their OFL licenses. GitHub and Patreon marks come from [Simple Icons](https://simpleicons.org/).
+The app galleries use sample data from the project documentation. Archive images are taken from the linked public projects, including example data and source views. The site uses a custom pixel wordmark and self-hosted Inter with its OFL license. GitHub and Patreon marks come from [Simple Icons](https://simpleicons.org/).
 
 The TFM card uses Steam artwork. It remains the property of its respective owner.
 

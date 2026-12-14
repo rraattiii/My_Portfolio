@@ -1,11 +1,17 @@
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using System.Security.Cryptography;
 using RatiKotchuashvili_Portfolio;
 
 var exporting = args.Contains("--export");
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 var root = app.Environment.WebRootPath;
+// Keep existing browsers from reusing a previous layout with the new markup.
+using var styles = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
+foreach (var sheet in new[] { "app.css", "chronicle.css" })
+    styles.AppendData(await File.ReadAllBytesAsync(Path.Combine(root, "css", sheet)));
+var styleVersion = Convert.ToHexStringLower(styles.GetHashAndReset())[..16];
 var pages = new Dictionary<string, string>();
 ChronicleBeta.Verify(root);
 var releases = await Releases.LoadAsync(Catalog.Featured);
@@ -17,6 +23,7 @@ await using (var renderer = new HtmlRenderer(app.Services, app.Services.GetRequi
         var parameters = ParameterView.FromDictionary(new Dictionary<string, object?>
         {
             [nameof(App.Page)] = page,
+            [nameof(App.StyleVersion)] = styleVersion,
             [nameof(App.Downloads)] = releases
         });
         var html = await renderer.Dispatcher.InvokeAsync(async () =>

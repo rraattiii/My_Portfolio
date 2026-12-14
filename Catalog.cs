@@ -25,9 +25,9 @@ public static partial class Catalog
 
     public static IEnumerable<SitePage> Pages()
     {
-        yield return new("/", $"{Name} — Independent Developer",
-            "I build tools for the games I play. Explore TFM Chat Logger, Warband Chronicle and my other projects.");
-        yield return new("/projects/", "All projects", "Browse my Windows apps, game companions, web projects and developer tools.");
+        yield return new("/", $"{Name} — Tools for Transformice and Warband",
+            "I build tools for the games I play. Download TFM Chat Logger and Warband Chronicle for Windows.");
+        yield return new("/projects/", "All projects", "My game tools, earlier websites and programming projects.");
         foreach (var project in Featured.Concat(Archive))
             yield return new(project.Path, project.Title, project.Summary, project);
         yield return new("/404.html", "Page not found", "This page could not be found.");
@@ -36,19 +36,19 @@ public static partial class Catalog
     public static readonly Project[] Featured =
     [
         new("tfm-chat-logger", "TFM Chat Logger", "TFM-Chat-Logger-Releases",
-            "Save your Transformice chat in a searchable journal on your PC. Find old conversations and bookmark messages.",
+            "I made this to look up old Transformice messages. It keeps a chat log on your PC that you can search by player or phrase.",
             "Windows 11 x64", "Download pending",
             [
-                "Search by player or phrase, then narrow the results by date, channel or conversation.",
-                "Bookmark a message to return to it later. Correct any text the reader misinterprets.",
-                "Pause or resume from the system tray and choose how long to keep your history.",
-                "Keep the journal on your PC. Saving private messages is off by default."
+                "If you only remember part of a conversation, try a player’s name and narrow the results by date or channel.",
+                "You can bookmark a line or correct a word the logger misread.",
+                "Pause recording from the system tray. In Settings, choose how long to keep messages.",
+                "Private messages are left out of your saved history by default."
             ],
             [
-                "Download the installer from GitHub Releases. It’s unsigned, so Windows may show a warning. You can verify the SHA-256 checksum in the release notes.",
-                "Run Setup and follow the prompts. The installer includes the text reader and runtime.",
-                "Open TFM Chat Logger from the Start menu. Review the capture prompt and choose whether to allow recording.",
-                "Start Transformice and keep the chat panel visible. Recording pauses when you minimize the game."
+                "Download the Windows installer. It’s unsigned, so Windows may show a warning. The release notes include the SHA-256 checksum.",
+                "Run Setup. The installer includes everything the logger needs.",
+                "Open TFM Chat Logger from the Start menu. Read the capture notice and choose whether to allow recording.",
+                "Keep the chat panel visible in Transformice. Recording can continue in the background and pauses when you minimize the game."
             ],
             [
                 new("tfm/journal.png", "Conversation journal with sample messages and bookmarks"),
@@ -58,10 +58,10 @@ public static partial class Catalog
             Cover: "transformice.jpg", Asset: "TFMChatLogger-{version}-win-x64-Setup.exe",
             PublicSource: false, PublicVersion: "1.0.0",
             InstallerSha256: "e98b55221ca07c37f020245308bee5e90d9ed73f2bbdcdf6d96f812e49cddb7e",
-            Note: "This unofficial app uses optical character recognition (OCR) to read visible chat, including whispers. It can miss messages or misread names. The reader is tuned for English."),
+            Note: "This unofficial tool reads text from the game window using OCR. It can read visible whispers even when it isn’t saving them. It works best in English and can miss lines or misread names."),
 
         new(ChronicleBeta.Slug, "Warband Chronicle", "WARBAND-CHRONICLE",
-            "Replay the political map of Mount & Blade: Warband, follow your army and turn your saved games into an illustrated campaign journal.",
+            "A journal for Mount & Blade: Warband. Pick two saves to see which castles changed hands and how many troops you gained or lost.",
             "Windows x64", ChronicleBeta.Version, [], [], [],
             Cover: "chronicle/coast.webp")
     ];

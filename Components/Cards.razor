@@ -1,24 +1,26 @@
-<div class="cards">
+<div class="projects-list">
     @foreach (var item in Catalog.Featured)
     {
-        var release = item.Slug == ChronicleBeta.Slug
-            ? new Download(ChronicleBeta.Version, ChronicleBeta.Url, item.Path + "#changes")
+        var chronicle = item.Slug == ChronicleBeta.Slug;
+        var release = chronicle
+            ? new Download($"v{ChronicleBeta.Version}", ChronicleBeta.Url, item.Path + "#changes")
             : Downloads.GetValueOrDefault(item.Slug);
-        <article class="card">
-            <img class="cover" src="/images/@item.Cover" width="1920" height="620" alt="" />
-            <div class="card-body">
-                <div class="card-heading">
+        <article class="tool">
+            <a class="art" href="@item.Path" aria-label="@item.Title" tabindex="-1">
+                <img src="/images/@item.Cover" width="@(chronicle ? 1100 : 1920)" height="@(chronicle ? 798 : 620)" alt="" />
+            </a>
+            <div class="tool-info">
+                <div class="tool-title">
                     <h3><a href="@item.Path">@item.Title</a></h3>
-                    <span class="status @(release is null ? null : "available")">@(release?.Version ?? "In development")</span>
+                    <span class="version">@(release?.Version ?? "In development")</span>
                 </div>
                 <p>@item.Summary</p>
-                <div class="card-foot">
-                    <span><Icon Name="windows" />Windows</span>
+                <div class="tool-actions">
                     @if (release is not null)
                     {
-                        <a class="quick-download" href="@release.Url"><Icon Name="download" />Download</a>
+                        <a class="action primary" href="@release.Url" download="@chronicle" aria-label="Download for Windows — @item.Title"><Icon Name="download" />Download for Windows</a>
                     }
-                    <span class="view">View project <Icon Name="right" /></span>
+                    <a class="details-link" href="@item.Path" aria-label="Details for @item.Title">Details <Icon Name="right" /></a>
                 </div>
             </div>
         </article>

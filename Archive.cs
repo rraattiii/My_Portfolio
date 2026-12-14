@@ -17,7 +17,7 @@ public static partial class Catalog
             ["Install Node.js and open the project in a terminal.", "Run npm install, then npm run dev. Open the local address shown in the terminal."]),
 
         Earlier("portfolio", "Interactive portfolio", "My_Portfolio",
-            "The previous version of this website, built around a rotating canvas of skills and projects.", "Blazor · C# · JavaScript", "e2b457e3531e7d3278f7ff2a9fcd293027b7985d", "May 2026",
+            "An older version of this site. I put my projects on a canvas that rotated as you scrolled.", "Blazor · C# · JavaScript", "e2b457e3531e7d3278f7ff2a9fcd293027b7985d", "May 2026",
             "Original portfolio homepage", "Selected work on the original site",
             ["Explore education and experience through a scroll-controlled canvas.", "Open a label to read more about a skill or project."],
             ["Install the .NET 10 SDK to build the original Blazor WebAssembly site.", "Run dotnet run in the project directory and open the local URL."]),
@@ -41,7 +41,7 @@ public static partial class Catalog
             ["Install the .NET 10 SDK and open the BookStore project directory.", "Run dotnet run, then open /books or /genres on the local server."]),
 
         Earlier("media-catalog", "MediaCatalog", "MediaCatalog-Movie-Book-Library-Web-App-",
-            "One personal library for movies and books, with search across TMDB and Open Library.", "ASP.NET Core · EF Core", "280ea61d926c9344fbb82fd54bb956cec75562b6", "Mar 2026",
+            "A joint reading list and watchlist that pulls titles from Open Library and TMDB.", "ASP.NET Core · EF Core", "280ea61d926c9344fbb82fd54bb956cec75562b6", "Mar 2026",
             "Source • Library search form", "Source • Collection totals",
             ["Find a movie or book by title and save it to a personal library.", "Search saved titles and filter by media type."],
             ["Install .NET 10 and EF Core tools. Configure the local database and TMDB API key following the project README.", "Run dotnet ef database update, then dotnet run."]),
@@ -59,7 +59,7 @@ public static partial class Catalog
             ["Install .NET 8 and configure the database connections in MultiTenantSaaS.Web.", "Run dotnet run in that folder and open /Tenants/Signup."]),
 
         Earlier("snake", "Snake", "Snake_Game-C-",
-            "A C++ take on the classic arcade game with obstacles and timed bonuses.", "C++ · SFML", "eb0abf11d62747c36c9840880444f170577d0221", "Jan 2026",
+            "My version of Snake. I added obstacles and bonuses that disappear if you’re too slow.", "C++ · SFML", "eb0abf11d62747c36c9840880444f170577d0221", "Jan 2026",
             "Source • Movement and direction checks", "Source • High score and game clock",
             ["Use WASD to move and collect bonus food before it disappears.", "The game speeds up and saves your highest score locally."],
             ["Set up a C++ compiler and SFML 2.5 or 2.6. Open the GoreliGveliC++ folder.", "Build GoreliGveli.cpp with the SFML graphics, window, system and audio libraries. Supply arial.ttf in the working directory for the score display."]),

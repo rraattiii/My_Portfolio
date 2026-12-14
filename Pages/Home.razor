@@ -1,15 +1,11 @@
-<section class="shell hero" aria-labelledby="intro">
-    <div class="eyebrow">Independent developer</div>
-    <h1 id="intro">@Catalog.Name<span>.</span></h1>
-    <p>I build tools for the games I play.</p>
-</section>
-<section class="shell featured" aria-labelledby="featured">
-    <div class="section-head">
-        <h2 id="featured">Featured projects</h2>
-        <a class="arrow-link" href="/projects/">All projects <Icon Name="right" /></a>
-    </div>
-    <Cards Downloads="Downloads" />
-</section>
+<div class="shell home">
+    <h1 class="sr-only">@Catalog.Name</h1>
+    <p class="intro-line">I build tools for the games I play.</p>
+    <section aria-labelledby="games">
+        <h2 class="sr-only" id="games">Game tools</h2>
+        <Cards Downloads="Downloads" />
+    </section>
+</div>
 
 @code {
     [Parameter, EditorRequired] public Dictionary<string, Download> Downloads { get; set; } = default!;

@@ -6,7 +6,7 @@
             <div class="pitch">
                 <p class="rubric"><img src="/images/chronicle/crest.svg" width="32" height="40" alt="" /> Mount &amp; Blade: Warband</p>
                 <h1>Warband <span>Chronicle</span></h1>
-                <p class="intro">Watch kingdoms rise and fall on the map, save by save. Track your character and army in a free companion for Native 1.174 single-player.</p>
+                <p class="intro">Each save adds a page to your campaign journal. Pick a date to see the map, your army and your weekly wages. Works with Native 1.174 single-player.</p>
                 <div class="choices">
                     <a class="get" href="@Url" download><Icon Name="download" /> Download for Windows</a>
                     <a class="watch" href="#atlas"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" /></svg> Watch demo</a>
@@ -46,7 +46,7 @@
             </li>
             <li>
                 <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 12 17 6l14 6 13-6v30l-13 6-14-6-13 6zM17 6v30m14-24v30"/><path stroke-dasharray="2 4" d="M9 31c6-19 15 11 27-11"/><path d="m34 15 6 6m0-6-6 6"/></svg>
-                <div><h2>Explore your history</h2><p>Compare two dates, replay the map or print a book of your travels through Calradia.</p></div>
+                <div><h2>Compare saves</h2><p>Pick two dates to compare, replay the map or print a book of your campaign.</p></div>
             </li>
         </ol>
     </section>
@@ -54,8 +54,8 @@
     <section id="atlas" class="shell spread">
         <div class="atlas-copy">
             <p class="label">Historical Atlas</p>
-            <h2>Watch Calradia change</h2>
-            <p>Who held that castle a hundred days ago? Pick a settlement, highlight a kingdom or play through your saves to follow the shifting frontiers.</p>
+            <h2>Who held that castle?</h2>
+            <p>Click a settlement to see who owned it a hundred days ago. You can also highlight one kingdom and play through your saves.</p>
             <p>Each frame comes from a save you recorded. A town can change hands twice between saves and leave no trace. Borders are estimates based on who controls each settlement.</p>
             <a class="text-link" href="#gallery">Browse screenshots <Icon Name="right" /></a>
         </div>
@@ -70,8 +70,8 @@
     </section>
 
     <section id="gallery" class="shell collection">
-        <p class="label">Inside the example campaign</p>
-        <h2>Leaf through the journal</h2>
+        <p class="label">The Reed Coast</p>
+        <h2>Example campaign</h2>
         <div class="plates">
             @for (var index = 0; index < Plates.Length; index++)
             {
@@ -148,7 +148,7 @@
     <section class="shell two" id="privacy">
         <div>
             <p class="label">Privacy &amp; backups</p>
-            <h2>Your saves stay yours</h2>
+            <h2>Where Chronicle keeps your files</h2>
             <p>Chronicle reads your saves without editing them. Your journal, preferences and waiting copies stay on your PC under <code>%LOCALAPPDATA%\Warband Chronicle</code>. The app doesn’t upload campaign data or send telemetry.</p>
             <p>Automatic recording and starting with Windows are optional. Both are off on a fresh profile. An upgrade keeps your choices.</p>
             <p>Turn on <strong>Back up my saves</strong> before importing if you want recovery copies. A journal entry alone can’t restore a save. Verify the copy in Backups before relying on it. Loading an exported copy in Warband still needs testing.</p>
@@ -178,7 +178,7 @@
     <section class="shell two final-notes" id="feedback">
         <div>
             <h2>Found a problem?</h2>
-            <p>Describe what happened in a public GitHub issue, or email me at <a href="mailto:@Catalog.IdeasEmail">@Catalog.IdeasEmail</a>. Leave out saves, local paths, private screenshots and personal information.</p>
+            <p>Describe what happened in a public GitHub issue, or email me at <a href="@Catalog.GmailComposeUrl" target="_blank" rel="noopener noreferrer">@Catalog.IdeasEmail</a>. Leave out saves, local paths, private screenshots and personal information.</p>
             <a class="text-link" href="@Issues">Report a problem on GitHub <Icon Name="external" /></a>
             <details>
                 <summary>Bug report template</summary>
@@ -188,7 +188,7 @@
         </div>
         <div>
             <h2>Support my work</h2>
-            <p>I make tools for games I still play. Warband Chronicle is free and will stay free. If you’d like to help me keep working on projects like this one, you can join me on Patreon.</p>
+            <p>Warband Chronicle is free and will stay free. If you’d like to support the time I spend on it, I’m on Patreon.</p>
             <a class="text-link" href="@Catalog.Patreon" target="_blank" rel="noopener noreferrer">Visit Patreon <Icon Name="external" /></a>
         </div>
     </section>

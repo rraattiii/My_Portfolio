@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 10" fill="#f1f0eb" shape-rendering="crispEdges" role="img" aria-label="Strelok">
+  <path d="M1 0h7v2H2v2h5v1h1v4H7v1H0V8h6V6H1V5H0V1h1z"/>
+  <path d="M10 1h2v2h3v2h-3v3h3v2h-4V9h-1V5H9V3h1z"/>
+  <path d="M17 3h2v1h1V3h3v2h-3v1h-1v4h-2z"/>
+  <path fill-rule="evenodd" d="M25 3h5v1h1v3h-5v1h5v2h-6V9h-1V4h1zM26 5v1h3V5z"/>
+  <path d="M32 0h3v8h1v2h-2V9h-1V2h-1z"/>
+  <path fill-rule="evenodd" d="M38 3h5v1h1v5h-1v1h-5V9h-1V4h1zM39 5v3h3V5z"/>
+  <path d="M45 0h2v6h1V5h1V4h1V3h2v2h-1v1h-1v1h1v1h1v2h-2V9h-1V8h-2v2h-2z"/>
+</svg>
