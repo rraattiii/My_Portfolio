@@ -1,6 +1,12 @@
 @{
     var software = Item.Cover is not null;
     var released = Release is not null;
+    var featureHeading = Item.Slug switch
+    {
+        "tfm-chat-logger" => "Using the logger",
+        _ when software && !released => "What I’m working on",
+        _ => "What it does"
+    };
 }
 <div class="shell project">
     <a class="breadcrumb" href="@(software ? "/projects/" : "/projects/#archive")">
@@ -8,10 +14,6 @@
     </a>
     <div class="project-overview">
         <div class="info">
-            @if (software && !released)
-            {
-                <span class="version">In development</span>
-            }
             <h1>@Item.Title</h1>
             <p class="lead">@Item.Summary</p>
             <div class="specs">
@@ -33,16 +35,12 @@
                     <a class="action" href="@Item.SourceUrl" target="_blank" rel="noopener noreferrer"><img src="/images/github.svg" alt="" width="19" height="19" />@(software ? "GitHub" : "View source") <Icon Name="external" /></a>
                 }
             </div>
-            @if (software && !released)
-            {
-                <p class="notice">Downloads will be available here after the first public release.</p>
-            }
         </div>
         <Gallery Shots="Item.Shots" />
     </div>
     <div class="instructions">
         <section>
-            <h2>@(software ? "Using the logger" : "What it does")</h2>
+            <h2>@featureHeading</h2>
             <ul>
                 @foreach (var feature in Item.Features)
                 {
@@ -62,14 +60,17 @@
             }
             else if (!released)
             {
-                <p>Follow these steps once the first version is released.</p>
+                <p>There’s no public build yet. I’ll post the Windows download and setup instructions here when it’s ready.</p>
             }
-            <ol>
-                @foreach (var step in Item.Steps)
-                {
-                    <li>@step</li>
-                }
-            </ol>
+            @if (!software || released)
+            {
+                <ol>
+                    @foreach (var step in Item.Steps)
+                    {
+                        <li>@step</li>
+                    }
+                </ol>
+            }
         </section>
     </div>
 </div>

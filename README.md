@@ -32,5 +32,6 @@ The game covers use the original Steam artwork. The images remain the property o
 
 - [Transformice](https://store.steampowered.com/app/335240/Transformice/) by Atelier 801 · [Steam banner](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/335240/library_hero.jpg), September 2019
 - [Mount & Blade: Warband](https://store.steampowered.com/app/48700/Mount__Blade_Warband/) by TaleWorlds Entertainment · [Steam banner](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/48700/library_hero.jpg), September 2019
+- [Spore](https://store.steampowered.com/app/17390/SPORE/) by Maxis and Electronic Arts · [Steam banner](https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/17390/library_hero.jpg) and gameplay screenshots 6439, 6441 and 6444 from the Steam store. The gallery labels these as gameplay while Spore Legacy is in development.
 
 The old screenshots in `wwwroot/images/warband/` are excluded from the site export.

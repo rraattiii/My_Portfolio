@@ -38,6 +38,12 @@ finally
 }
 Console.WriteLine("Chronicle passed the local download checks.");
 
+var spore = Catalog.Featured.Single(item => item.Slug == "spore-legacy");
+var preview = new GithubFixture();
+var pending = await Releases.LoadAsync([spore], preview);
+if (spore.PublicSource || spore.PublicVersion is not null || spore.Asset is not null || pending.Count != 0 || preview.Requested)
+    throw new Exception("Spore Legacy is in development and has no public download or source.");
+
 var tfm = Catalog.Featured.Single(item => item.Slug == "tfm-chat-logger");
 if (tfm.RepositoryUrl != "https://github.com/rraattiii/TFM-Chat-Logger-Releases" || tfm.PublicSource)
     throw new Exception("TFM downloads must use the separate distribution repository.");

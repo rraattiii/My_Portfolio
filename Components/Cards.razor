@@ -20,6 +20,10 @@
                     {
                         <a class="action primary" href="@release.Url" download="@chronicle" aria-label="Download for Windows — @item.Title"><Icon Name="download" />Download for Windows</a>
                     }
+                    else
+                    {
+                        <button class="action" type="button" disabled aria-label="Download unavailable — @item.Title"><Icon Name="download" />Download for Windows</button>
+                    }
                     <a class="details-link" href="@item.Path" aria-label="Details for @item.Title">Details <Icon Name="right" /></a>
                 </div>
             </div>

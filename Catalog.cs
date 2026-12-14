@@ -25,8 +25,8 @@ public static partial class Catalog
 
     public static IEnumerable<SitePage> Pages()
     {
-        yield return new("/", $"{Name} — Tools for Transformice and Warband",
-            "I build tools for the games I play. Download TFM Chat Logger and Warband Chronicle for Windows.");
+        yield return new("/", $"{Name} — Tools for Transformice, Warband and Spore",
+            "I build tools for the games I play. TFM Chat Logger and Warband Chronicle are available for Windows. Spore Legacy is in development.");
         yield return new("/projects/", "All projects", "My game tools, earlier websites and programming projects.");
         foreach (var project in Featured.Concat(Archive))
             yield return new(project.Path, project.Title, project.Summary, project);
@@ -63,6 +63,22 @@ public static partial class Catalog
         new(ChronicleBeta.Slug, "Warband Chronicle", "WARBAND-CHRONICLE",
             "A journal for Mount & Blade: Warband. Pick two saves to see which castles changed hands and how many troops you gained or lost.",
             "Windows x64", ChronicleBeta.Version, [], [], [],
-            Cover: "warband.jpg")
+            Cover: "warband.jpg"),
+
+        new("spore-legacy", "Spore Legacy", string.Empty,
+            "I’m working on a way to browse old Spore creations without opening the game.",
+            "Windows", "In development",
+            [
+                "Find a creature by its picture, even if you’ve forgotten its name.",
+                "Compare two creations side by side.",
+                "Bookmark the ones you want to come back to."
+            ],
+            [],
+            [
+                new("spore/chase.jpg", "Spore gameplay · A chase in the Creature Stage"),
+                new("spore/encounter.jpg", "Spore gameplay · Two creatures meet in a clearing"),
+                new("spore/tribes.jpg", "Spore gameplay · A performance in the Tribal Stage")
+            ],
+            Cover: "spore.jpg", PublicSource: false)
     ];
 }
