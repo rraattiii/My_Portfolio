@@ -13,7 +13,7 @@ foreach (var sheet in new[] { "app.css", "chronicle.css" })
     styles.AppendData(await File.ReadAllBytesAsync(Path.Combine(root, "css", sheet)));
 var styleVersion = Convert.ToHexStringLower(styles.GetHashAndReset())[..16];
 var pages = new Dictionary<string, string>();
-ChronicleBeta.Verify(root);
+ChronicleArchive.Verify(root);
 var releases = await Releases.LoadAsync(Catalog.Featured);
 
 await using (var renderer = new HtmlRenderer(app.Services, app.Services.GetRequiredService<ILoggerFactory>()))
@@ -40,9 +40,7 @@ if (exporting)
     {
         var projects = Catalog.Featured.Concat(Catalog.Archive).Select(item =>
         {
-            var release = item.Slug == ChronicleBeta.Slug
-                ? new Download(ChronicleBeta.Version, ChronicleBeta.Url, "")
-                : releases.GetValueOrDefault(item.Slug);
+            var release = releases.GetValueOrDefault(item.Slug);
             return new {
                 id = item.Slug, name = item.Title, cover = item.Cover,
                 version = release?.Version.TrimStart('v'), url = release?.Url

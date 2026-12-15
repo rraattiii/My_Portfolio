@@ -8,11 +8,11 @@
                 <h1>Warband <span>Chronicle</span></h1>
                 <p class="intro">Each save adds a page to your campaign journal. Pick a date to see the map, your army and your weekly wages. Works with Native 1.174 single-player.</p>
                 <div class="choices">
-                    <a class="get" href="@Url" download><Icon Name="download" /> Download for Windows</a>
+                    <a class="get" href="@Url"><Icon Name="download" /> Download for Windows</a>
                     <a class="watch" href="#atlas"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8L16 12L10 16Z" /></svg> Watch demo</a>
                 </div>
                 <p class="build">v@(ChronicleBeta.Version) <b>·</b> Windows x64 <b>·</b> @Size <b>·</b> <span>Free</span></p>
-                <p class="caution"><strong>Unsigned beta.</strong> Back up your saves first. <a href="#install">Install guide</a></p>
+                <p class="caution"><strong>Unsigned beta.</strong> Back up your saves first. <a href="#install">Install guide</a> · <a href="#verify">Check the ZIP</a></p>
             </div>
 
             <figure class="exhibit">
@@ -111,15 +111,15 @@
                     <li>Open <strong>WarbandChronicle.exe</strong> in the new folder. Keep the other files with it.</li>
                     <li>Choose <strong>Explore an example campaign</strong> or <strong>Find my saves</strong>. For your own journal, start with your earliest available save.</li>
                 </ol>
-                <a class="get" href="@Url" download><Icon Name="download" /> Download for Windows <span>@Size</span></a>
-                <p class="fine">v@(ChronicleBeta.Version) is unsigned. Windows may warn you. If you’re unsure, stop and check the source. The enclosed guides still refer to the closed test and a future GitHub release. This page is the current download.</p>
-                <details class="verify">
+                <a class="get" href="@Url"><Icon Name="download" /> Download for Windows <span>@Size</span></a>
+                <p class="fine">The Windows executable is unsigned. Keep browser and antivirus protection on. See the <a href="@Release">GitHub release</a> for source code, build verification and release notes.</p>
+                <details class="verify" id="verify">
                     <summary>Verify the download (SHA-256)</summary>
                     <p>@Filename<br />@Bytes.ToString("N0", System.Globalization.CultureInfo.InvariantCulture) bytes</p>
                     <code id="digest">@Sha256</code>
                     <div class="tools">
                         <button type="button" data-copy="digest" hidden>Copy checksum</button>
-                        <a href="@Checksum" download>Download .sha256</a>
+                        <a href="@Checksum">Download .sha256</a>
                         <span role="status"></span>
                     </div>
                     <p>Compare the ZIP’s SHA-256 with the full value above. If they differ, don’t open it. A match confirms the file is identical to this release.</p>

@@ -63,7 +63,8 @@ public static partial class Catalog
         new(ChronicleBeta.Slug, "Warband Chronicle", "WARBAND-CHRONICLE",
             "A journal for Mount & Blade: Warband. Pick two saves to see which castles changed hands and how many troops you gained or lost.",
             "Windows x64", ChronicleBeta.Version, [], [], [],
-            Cover: "warband.jpg"),
+            Cover: "warband.jpg", Asset: "WarbandChronicle-{version}-win-x64.zip",
+            PublicVersion: ChronicleBeta.Version, InstallerSha256: ChronicleBeta.Sha256.ToLowerInvariant()),
 
         new("spore-legacy", "Spore Legacy", string.Empty,
             "I’m working on a way to browse old Spore creations without opening the game.",

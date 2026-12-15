@@ -5,29 +5,52 @@ using System.Text.Json;
 using RatiKotchuashvili_Portfolio;
 
 var beta = Catalog.Featured.Single(item => item.Slug == ChronicleBeta.Slug);
-if (beta.Asset is not null || beta.PublicVersion is not null || beta.Version != ChronicleBeta.Version)
-    throw new Exception("Chronicle uses a single, local release.");
-ChronicleBeta.Verify("wwwroot");
+if (beta.PublicVersion != ChronicleBeta.Version || beta.Version != ChronicleBeta.Version || beta.Asset is null)
+    throw new Exception("Chronicle prerelease is not pinned.");
+ChronicleArchive.Verify("wwwroot");
+string BetaFixture(bool prerelease = true, bool draft = false, string? zip = null, string? checksum = null, long? size = null)
+    => JsonSerializer.Serialize(new {
+        tag_name = "v" + ChronicleBeta.Version, draft, prerelease, published_at = "2026-12-15T00:00:00Z",
+        assets = new[] {
+            new { state = "uploaded", size = size ?? ChronicleBeta.Bytes, browser_download_url = ChronicleBeta.Url,
+                digest = "sha256:" + (zip ?? ChronicleBeta.Sha256.ToLowerInvariant()) },
+            new { state = "uploaded", size = (long)ChronicleBeta.ChecksumSize, browser_download_url = ChronicleBeta.Checksum,
+                digest = "sha256:" + (checksum ?? ChronicleBeta.ChecksumDigest) }
+        }
+    });
+var current = await Releases.LoadAsync([beta], new GithubFixture { Json = BetaFixture() });
+if (current[beta.Slug].Url != ChronicleBeta.Url || current[beta.Slug].Notes != ChronicleBeta.Release)
+    throw new Exception("Unexpected Chronicle link.");
+foreach (var badBeta in new[] { BetaFixture(false), BetaFixture(draft: true), BetaFixture(zip: "bad"),
+    BetaFixture(checksum: "bad"), BetaFixture(size: 1), BetaFixture().Replace(".sha256", ".txt") })
+{
+    try
+    {
+        await Releases.LoadAsync([beta], new GithubFixture { Json = badBeta });
+        throw new Exception("Invalid Chronicle prerelease accepted.");
+    }
+    catch (InvalidOperationException) { }
+}
 
 // Corrupt local fixtures must never pass the gate, even with a plausible sidecar.
 var temp = Directory.CreateTempSubdirectory("chronicle-release-");
 try
 {
-    var file = Path.Combine(temp.FullName, ChronicleBeta.Url.TrimStart('/'));
+    var file = Path.Combine(temp.FullName, ChronicleArchive.Url.TrimStart('/'));
     Directory.CreateDirectory(Path.GetDirectoryName(file)!);
-    File.Copy(Path.Join("wwwroot", ChronicleBeta.Checksum), file + ".sha256");
-    using (var invalid = File.Create(file)) invalid.SetLength(ChronicleBeta.Bytes);
+    File.Copy(Path.Join("wwwroot", ChronicleArchive.Checksum), file + ".sha256");
+    using (var invalid = File.Create(file)) invalid.SetLength(ChronicleArchive.Bytes);
     try
     {
-        ChronicleBeta.Verify(temp.FullName);
+        ChronicleArchive.Verify(temp.FullName);
         throw new Exception("Accepted an altered Chronicle ZIP.");
     }
     catch (InvalidDataException) { }
-    File.Copy(Path.Join("wwwroot", ChronicleBeta.Url), file, true);
+    File.Copy(Path.Join("wwwroot", ChronicleArchive.Url), file, true);
     File.WriteAllText(file + ".sha256", "mismatch");
     try
     {
-        ChronicleBeta.Verify(temp.FullName);
+        ChronicleArchive.Verify(temp.FullName);
         throw new Exception("Accepted an altered Chronicle checksum.");
     }
     catch (InvalidDataException) { }
@@ -36,7 +59,7 @@ finally
 {
     temp.Delete(recursive: true);
 }
-Console.WriteLine("Chronicle passed the local download checks.");
+Console.WriteLine("Chronicle passed the prerelease and archive checks.");
 
 var spore = Catalog.Featured.Single(item => item.Slug == "spore-legacy");
 var preview = new GithubFixture();

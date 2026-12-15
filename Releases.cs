@@ -38,24 +38,31 @@ public static class Releases
                 await Task.Delay(TimeSpan.FromSeconds(2));
                 json = await http.GetStringAsync(endpoint);
             }
-            if (!IsPublicAsset(json, tag, url, project.InstallerSha256))
+            // Only this exact Chronicle prerelease is allowed. Both files must match.
+            var beta = project.Slug == ChronicleBeta.Slug && version == ChronicleBeta.Version;
+            if (beta && (url != ChronicleBeta.Url || project.InstallerSha256 != ChronicleBeta.Sha256.ToLowerInvariant()
+                || !IsPublicAsset(json, tag, ChronicleBeta.Checksum, ChronicleBeta.ChecksumDigest, true, ChronicleBeta.ChecksumSize)))
+                throw new InvalidOperationException("Missing or mismatched Chronicle prerelease checksum.");
+            if (!IsPublicAsset(json, tag, url, project.InstallerSha256, beta, beta ? ChronicleBeta.Bytes : null))
                 throw new InvalidOperationException($"Missing or mismatched release asset for {project.Title} {tag}");
             downloads.Add(project.Slug, new(tag, url, $"{release}/tag/{tag}"));
         }
         return downloads;
     }
 
-    public static bool IsPublicAsset(string json, string tag, string url, string? expectedSha256 = null)
+    public static bool IsPublicAsset(string json, string tag, string url, string? expectedSha256 = null,
+        bool prerelease = false, long? bytes = null)
     {
         using var document = JsonDocument.Parse(json);
         var data = document.RootElement;
         return data.GetProperty("tag_name").GetString() == tag
             && !data.GetProperty("draft").GetBoolean()
-            && !data.GetProperty("prerelease").GetBoolean()
+            && data.GetProperty("prerelease").GetBoolean() == prerelease
             && data.GetProperty("published_at").ValueKind == JsonValueKind.String
             && data.GetProperty("assets").EnumerateArray().Any(asset =>
                 asset.GetProperty("state").GetString() == "uploaded"
                 && asset.GetProperty("size").GetInt64() > 0
+                && (bytes is null || asset.GetProperty("size").GetInt64() == bytes)
                 && asset.GetProperty("browser_download_url").GetString() == url
                 && (expectedSha256 is null || (asset.TryGetProperty("digest", out var digest)
                     && digest.GetString() == $"sha256:{expectedSha256}")));

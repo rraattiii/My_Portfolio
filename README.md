@@ -20,7 +20,7 @@ For those releases the build checks the public GitHub API before displaying a li
 
 ## Warband Chronicle
 
-The public beta is served directly from `wwwroot/downloads/warband-chronicle/` at the existing project URL. Keep just the approved ZIP and unmodified .zip.sha256 file there. Replace the pair together and update the version, byte count, SHA-256 and release notes in `ChronicleBeta.cs`. The static export checks the published directory, file size, hash and checksum before deployment. Never put working copies, saves, account data or test material here. Run the release checks from the site root and test the exported page and its two downloads.
+Warband Chronicle uses the exact GitHub prerelease pinned in `ChronicleBeta.cs`. Update its version, ZIP byte count, SHA-256 and notes after verifying the public release. The site verifies GitHub's digests for the ZIP and its two-space, LF-terminated checksum file before publishing. Other projects still require stable releases. Keep the original beta.3 ZIP and checksum at `wwwroot/downloads/warband-chronicle/`. The archive check protects both legacy URLs. Run `dotnet run --file tests/ReleaseChecks.cs` and check the exported download links.
 
 The gallery and silent film show the built-in fictional Reed Coast example. Keep the real campaign and Native geography demonstrations private. The project crest, sample captures and map detail come from Chronicle. The paper is based on [Membeth’s CC0 parchment](https://commons.wikimedia.org/wiki/File:Pergament.2.jpg). The manuscript decoration within Chronicle comes from [The Met, 2003.493](https://www.metmuseum.org/art/collection/search/475399), public domain. The Latin subset of Alegreya retains its [font license](wwwroot/fonts/alegreya-LICENSE.txt).
 

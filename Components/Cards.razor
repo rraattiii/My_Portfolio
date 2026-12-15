@@ -1,10 +1,7 @@
 <div class="projects-list">
     @foreach (var item in Catalog.Featured)
     {
-        var chronicle = item.Slug == ChronicleBeta.Slug;
-        var release = chronicle
-            ? new Download($"v{ChronicleBeta.Version}", ChronicleBeta.Url, item.Path + "#changes")
-            : Downloads.GetValueOrDefault(item.Slug);
+        var release = Downloads.GetValueOrDefault(item.Slug);
         <article class="tool">
             <a class="art" href="@item.Path" aria-label="@item.Title" tabindex="-1">
                 <img src="/images/@item.Cover" width="1920" height="620" alt="" />
@@ -18,7 +15,7 @@
                 <div class="tool-actions">
                     @if (release is not null)
                     {
-                        <a class="action primary" href="@release.Url" download="@chronicle" aria-label="Download for Windows — @item.Title"><Icon Name="download" />Download for Windows</a>
+                        <a class="action primary" href="@release.Url" aria-label="Download for Windows — @item.Title"><Icon Name="download" />Download for Windows</a>
                     }
                     else
                     {
